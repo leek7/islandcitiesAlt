@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Island Cities Kai Tests</title>
+    <script src="./citiesf25.js"></script>
+    <script src="./island-cities.js"></script>
+  </head>
+  <body>
+    <h1>Population Cities Kai – Test Results</h1>
+    <div id="results"></div>
+
+    <script>
+      function show(label, value) {
+        const pre = document.createElement('pre');
+        pre.textContent = JSON.stringify({ [label]: value }, null, 2);
+        document.getElementById('results').appendChild(pre);
+      }
+
+      // populationCitiesKai tests
+      show('populationCitiesKai(cities)', populationCitiesKai(cities));
+      show('populationCitiesKai(cities.slice(0, 10))', populationCitiesKai(cities.slice(0, 10)));
+      show('populationCitiesKai([])', populationCitiesKai([]));
+      show(
+        'populationCitiesKai(Hilo only)',
+        populationCitiesKai(cities.filter((c) => c.name === 'Hilo'))
+      );
+      show(
+        'populationCitiesKai(Unknown island)',
+        populationCitiesKai([{ name: 'Kai City', population: 1234 }])
+      );
+
+      // hasKai tests
+      show('hasKai(cities)', hasKai(cities));
+      show('hasKai(cities.slice(0, 10))', hasKai(cities.slice(0, 10)));
+      show('hasKai([])', hasKai([]));
+      show('hasKai(Hilo only)', hasKai(cities.filter((c) => c.name === 'Hilo')));
+      show('hasKai(Unknown island)', hasKai([{ name: 'Kai Town', population: 5678 }]));
+    </script>
+  </body>
+</html>
